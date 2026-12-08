@@ -1,0 +1,10 @@
+[
+  {
+    "script": "c1_c4_numbers.py",
+    "output": "c1_c4_numbers.json"
+  },
+  {
+    "script": "c5_thinshell.py",
+    "output": "c5_thinshell.json"
+  }
+]

@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite the reviewed paper as well as this check."
+title: "Second Derivation review of 0705.1158v1"
+version: 0.1.0-rc2
+authors:
+  - name: Second Derivation
+url: https://github.com/secondderivation/check-arxiv-0705-1158
+references:
+  - type: article
+    title: "Models of f(R) Cosmic Acceleration that Evade Solar-System Tests"
+    authors:
+      - name: "W. Hu"
+      - name: "I. Sawicki"
+    url: https://arxiv.org/abs/0705.1158v1
