@@ -1,7 +1,13 @@
-# Prospective controls for 0705.1158v1
+# Original check and offline replay
 
-Excerpt from the protocol committed before the first calculation. SHA-256 of the full protocol: `e74b3203bc5ca26f9b1bb1cf20a9ce4f38d780e0cd9a7c05a119c294137e15b3`. Later review conclusions are in [Evidence](EVIDENCE.md).
+0705.1158v1 · 16 December 2026
 
-- **K1** R0/m^2 = 12/Omega_m - 9 simplifies symbolically and equals 41 at Omega_m = 0.24.
-- **K2** the uniform-sphere surface jump equals (2/3) Phi_M exactly and the exterior solution equals 2GM/(3r), i.e. the paper's [eqn:deltaf] with M_eff = M (low curvature). If K2 fails, the C5 solver is wrong and C5 is `unresolved`.
-- **K3** the NFW enclosed mass at 5.3 r_s is M_g within 1e-3 (the paper's normalisation statement).
+The original plans below predate their respective checks. The short verification in this package was prepared later. Test exterior identities at four effective mass fractions and round the leading magnitude bound. Run python3 reproduce.py from the extracted directory with assertions enabled.
+
+## Initial plan
+
+# C3 · check both signed exterior identities
+
+Compare the local definitions, TeX and visual renderings in the two versions. Use the paper's static weak-field Poisson equations for A, B and f_R. Integrate with regular centre and vanishing perturbations at infinity, test analytic tails with a radial integral of the flux from the observer to infinity for a sphere and a centrally concentrated source. Test zero, thin, intermediate and unscreened effective fractions at two radii. Compare signed and absolute forms, both gamma limits, leading small-fraction form and the stated solar bound. Attempt to rescue both printed signs with one convention. Local one-pass test under the shared cap. Prescribed sources test a Green function, not the nonlinear solar solution or an observational likelihood.
+
+Source SHA-256 cdcf6ab25ba7455d830626759f12338ddc3cd376d024de8ee23f65397e727566

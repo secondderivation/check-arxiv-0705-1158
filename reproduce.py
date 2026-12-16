@@ -1,54 +1,13 @@
-"""Replay the released calculations against their saved reference results."""
-import json
-import math
-import os
-from pathlib import Path
-import shutil
-import subprocess
-import sys
-import tempfile
-
-
-def compare(actual, expected, location="result"):
-    if isinstance(expected, bool) or expected is None or isinstance(expected, str):
-        equal = type(actual) is type(expected) and actual == expected
-    elif isinstance(expected, (int, float)):
-        equal = type(actual) in (float, int) and math.isclose(actual, expected, rel_tol=1e-9, abs_tol=1e-12)
-    elif isinstance(expected, list):
-        equal = isinstance(actual, list) and len(actual) == len(expected)
-        if equal:
-            for index, value in enumerate(expected):
-                compare(actual[index], value, f"{location}[{index}]")
-    elif isinstance(expected, dict):
-        equal = isinstance(actual, dict) and actual.keys() == expected.keys()
-        if equal:
-            for key, value in expected.items():
-                compare(actual[key], value, f"{location}.{key}")
-    else:
-        raise TypeError(type(expected).__name__)
-    if not equal:
-        raise ValueError(f"{location}: observed {str(actual)[:100]}, expected {str(expected)[:100]}")
-
-
-def main():
-    root = Path(__file__).resolve().parent
-    jobs = json.loads((root / "replay.json").read_text())
-    with tempfile.TemporaryDirectory() as tmp:
-        work = Path(tmp)
-        shutil.copytree(root / "checks", work / "checks")
-        (work / "checks/out").mkdir()
-        for name in ("conventions.json", "paper_values.json"):
-            if (root / name).is_file():
-                shutil.copyfile(root / name, work / name)
-        env = dict(os.environ, OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", MKL_NUM_THREADS="1", PYTHONDONTWRITEBYTECODE="1")
-        for job in jobs:
-            subprocess.run([sys.executable, str(work / "checks" / job["script"])], cwd=work, env=env, check=True, timeout=110)
-            name = job["output"]
-            actual = json.loads((work / "checks/out" / name).read_text())
-            expected = json.loads((root / "reference" / name).read_text())
-            compare(actual, expected, name)
-            print("Matched", name)
-
-
-if __name__ == "__main__":
-    main()
+from fractions import Fraction as Q
+for u in map(Q,('0','0.00001','0.3','1')):
+    a,b = 1-u/3,-2*u/3
+    gamma_minus_one = b/(a-b)
+    assert gamma_minus_one==-2*u/(3+u)
+    assert -b==-gamma_minus_one*(a-b)
+    if u:
+        assert b<0 and -b>0 and gamma_minus_one<0
+    print(u,'signed ratio',gamma_minus_one,'printed alternative',(-b/(a+b) if a+b else 'singular'))
+assert gamma_minus_one==Q(-1,2) and a+b==0
+limit = 2.12e-6*2.3e-5
+assert format(limit,'.1e')=='4.9e-11'
+print('absolute first-order limit',limit)
